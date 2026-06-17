@@ -205,8 +205,8 @@ function HomeKPIs() {
             </div>
             <div className="kpi" style={{background:'#16191D', borderColor:'#22272E', color:'#fff'}}>
               <span className="label" style={{color:'#A8AEB6'}}>Goleador</span>
-              <div className="value" style={{color:'#fff'}}>9</div>
-              <div className="sub" style={{color:'#A8AEB6'}}>J. Moya · #9</div>
+              <div className="value" style={{color:'#fff'}}>8</div>
+              <div className="sub" style={{color:'#A8AEB6'}}>D. Rodríguez · #21</div>
             </div>
           </div>
         </div>
