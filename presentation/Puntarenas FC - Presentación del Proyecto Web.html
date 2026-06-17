@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Puntarenas FC · Propuesta Tecnológica Integral</title>
+<link rel="icon" type="image/png" href="pfc-logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<script src="deck-stage.js"></script>
+<style>
+  :root{
+    --pfc-orange:#F37021;
+    --pfc-orange-hot:#FF5A0A;
+    --pfc-orange-deep:#C8501A;
+    --pfc-black:#0A0A0A;
+    --pfc-ink:#16191D;
+    --ocean-900:#082A45;
+    --ocean-700:#0A3A5C;
+    --ocean-500:#1F6A9C;
+    --ocean-300:#6DAED1;
+    --foam-100:#E8F1F5;
+    --foam-50:#F4F8FA;
+    --gray-950:#0D0F12;
+    --gray-900:#16191D;
+    --gray-800:#22272E;
+    --gray-700:#353B43;
+    --gray-600:#555C66;
+    --gray-500:#7A828C;
+    --gray-400:#A8AEB6;
+    --gray-300:#CDD2D7;
+    --gray-200:#E3E6EA;
+    --gray-100:#F1F3F5;
+    --gray-50:#F8F9FB;
+    --green:#1F8A4C;
+    --red:#B5392C;
+
+    --font-display:'Bebas Neue','Oswald','Arial Narrow',sans-serif;
+    --font-condensed:'Barlow Condensed','Oswald',sans-serif;
+    --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+
+  html,body{margin:0;padding:0;background:#000;color:var(--pfc-ink);font-family:var(--font-body);}
+  body{overflow:hidden;}
+
+  deck-stage > section{
+    width:1920px;height:1080px;
+    position:relative;
+    background:#FFFFFF;
+    color:var(--pfc-ink);
+    overflow:hidden;
+    font-family:var(--font-body);
+  }
+
+  /* Chrome */
+  .chrome-tl,.chrome-tr,.chrome-bl,.chrome-br{
+    position:absolute; z-index:50;
+    font-family:var(--font-condensed);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.2em;
+    font-size:14px;
+    color:var(--gray-500);
+  }
+  .chrome-tl{top:48px; left:64px; display:flex; align-items:center; gap:14px;}
+  .chrome-tl img{height:40px; width:auto;}
+  .chrome-tl .org{color:var(--pfc-ink); font-weight:700; letter-spacing:.18em;}
+  .chrome-tr{top:48px; right:64px;}
+  .chrome-bl{bottom:48px; left:64px;}
+  .chrome-br{bottom:48px; right:64px; font-variant-numeric:tabular-nums;}
+  .on-dark .chrome-tl, .on-dark .chrome-tr, .on-dark .chrome-bl, .on-dark .chrome-br{color:rgba(255,255,255,.55);}
+  .on-dark .chrome-tl .org{color:#fff;}
+  .on-orange .chrome-tl, .on-orange .chrome-tr, .on-orange .chrome-bl, .on-orange .chrome-br{color:rgba(0,0,0,.6);}
+  .on-orange .chrome-tl .org{color:#000;}
+
+  /* Type */
+  .display{font-family:var(--font-display); font-weight:400; line-height:.92; letter-spacing:.005em; text-transform:uppercase; margin:0;}
+  .kicker{font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.22em; font-size:18px; color:var(--pfc-orange);}
+  .kicker.dim{color:var(--gray-500);}
+  .kicker.ocean{color:var(--ocean-500);}
+  .eyebrow{font-family:var(--font-condensed); font-weight:500; text-transform:uppercase; letter-spacing:.28em; font-size:13px; color:var(--gray-500);}
+  .lead{font-size:24px; line-height:1.45; color:var(--gray-700); max-width:1200px;}
+  .num{font-variant-numeric:tabular-nums;}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;
+    font-family:var(--font-condensed);font-weight:600;
+    text-transform:uppercase;letter-spacing:.16em;font-size:14px;
+    background:var(--gray-100); color:var(--gray-700);
+  }
+  .pill-accent{background:var(--pfc-orange); color:#fff;}
+  .pill-ocean{background:var(--ocean-700); color:#fff;}
+  .pill-dark{background:#000; color:#fff;}
+  .pill-outline{background:transparent;border:1.5px solid var(--gray-300);}
+  .pill-green{background:var(--green); color:#fff;}
+  .pill-red{background:var(--red); color:#fff;}
+
+  /* Tooth band */
+  .tooth-band{
+    position:absolute; left:0; right:0; height:18px;
+    background:
+      linear-gradient(135deg, var(--pfc-black) 25%, transparent 25%) 0 0/24px 24px,
+      linear-gradient(225deg, var(--pfc-black) 25%, transparent 25%) 0 0/24px 24px,
+      var(--pfc-orange);
+  }
+  .tooth-top{top:0;}
+  .tooth-bottom{bottom:0;}
+
+  .stripe-overlay{position:absolute;inset:0; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 28px); pointer-events:none;}
+  .stripe-dark{position:absolute;inset:0; background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.06) 0 2px, transparent 2px 22px); pointer-events:none;}
+
+  /* Layout helpers */
+  .slide-pad{position:absolute; inset:120px 96px;}
+  .slide-title{font-family:var(--font-display); font-size:120px; line-height:.92; letter-spacing:.005em; text-transform:uppercase; margin:0 0 24px;}
+  .slide-title .accent{color:var(--pfc-orange);}
+
+  .card{
+    background:#fff;
+    border:1.5px solid var(--gray-200);
+    border-radius:14px;
+    padding:32px;
+  }
+  .card.dark{background:#0D1117; border-color:#22272E; color:#fff;}
+  .card.foam{background:var(--foam-50); border-color:var(--foam-100);}
+  .card.orange{background:var(--pfc-orange); border-color:var(--pfc-orange-deep); color:#fff;}
+  .card.ocean{background:var(--ocean-900); border-color:var(--ocean-700); color:#fff;}
+  .card-eyebrow{font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.18em; font-size:14px; color:var(--gray-500);}
+  .card.orange .card-eyebrow, .card.ocean .card-eyebrow, .card.dark .card-eyebrow{color:rgba(255,255,255,.7);}
+  .card-title{font-family:var(--font-display); font-size:48px; line-height:.95; margin:8px 0 12px; text-transform:uppercase;}
+  .card-body{font-size:18px; line-height:1.5; color:var(--gray-700);}
+  .card.orange .card-body, .card.ocean .card-body, .card.dark .card-body{color:rgba(255,255,255,.88);}
+
+  /* Bullets */
+  ul.bullets{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:18px;}
+  ul.bullets li{position:relative; padding-left:36px; font-size:22px; line-height:1.5; color:var(--gray-800);}
+  ul.bullets li::before{
+    content:""; position:absolute; left:0; top:14px;
+    width:18px; height:18px;
+    background:var(--pfc-orange);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  ul.bullets.dark li{color:rgba(255,255,255,.92);}
+  ul.bullets.ocean li::before{background:var(--ocean-500);}
+
+  /* Tables */
+  table.tbl{width:100%; border-collapse:collapse; font-size:18px; font-variant-numeric:tabular-nums;}
+  table.tbl th{font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.16em; font-size:13px; color:var(--gray-500); text-align:left; padding:14px 12px; border-bottom:1.5px solid var(--gray-200);}
+  table.tbl td{padding:18px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-800);}
+  table.tbl tr:last-child td{border-bottom:none;}
+  table.tbl td.r, table.tbl th.r{text-align:right;}
+  table.tbl td.c, table.tbl th.c{text-align:center;}
+
+  /* AWS service tile */
+  .svc{
+    border:1.5px solid var(--gray-200); border-radius:12px; padding:18px;
+    background:#fff;
+    display:flex; flex-direction:column; gap:6px;
+    min-height:120px;
+  }
+  .svc .tag{font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;}
+  .svc .name{font-family:var(--font-display); font-size:28px; line-height:.95; text-transform:uppercase;}
+  .svc .desc{font-size:13px; color:var(--gray-600); line-height:1.4;}
+
+  /* QR-ish square */
+  .qr{
+    width:100%; aspect-ratio:1/1;
+    background:
+      linear-gradient(#000 0 0) 0% 0%/14% 14% no-repeat,
+      linear-gradient(#000 0 0) 86% 0%/14% 14% no-repeat,
+      linear-gradient(#000 0 0) 0% 86%/14% 14% no-repeat,
+      conic-gradient(from 0deg, #000 0% 25%, #fff 25% 50%, #000 50% 75%, #fff 75% 100%) 50% 50%/22% 22% no-repeat,
+      repeating-conic-gradient(#000 0% 25%, #fff 25% 50%) 0 0/14% 14%,
+      #fff;
+    border-radius:8px;
+    border:1px solid var(--gray-200);
+  }
+</style>
+</head>
+<body>
+
+<deck-stage aspect="16/9" pad="24">
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 1 — PORTADA
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="01 Portada" class="on-dark" style="background: radial-gradient(circle at 78% 30%, rgba(243,112,33,.28), transparent 55%), radial-gradient(circle at 12% 80%, rgba(31,106,156,.22), transparent 55%), linear-gradient(180deg,#06080B 0%, #0A2540 100%); color:#fff;">
+  <div class="stripe-overlay"></div>
+  <div class="tooth-band tooth-bottom"></div>
+
+  <div style="position:absolute; inset:120px 96px; display:flex; flex-direction:column; justify-content:space-between;">
+    <div style="display:flex; align-items:center; gap:24px;">
+      <img src="pfc-logo.png" style="height:88px;"/>
+      <div style="font-family:var(--font-condensed); font-weight:600; letter-spacing:.2em; text-transform:uppercase; font-size:18px; color:rgba(255,255,255,.7);">
+        Puntarenas Fútbol Club<br/>
+        <b style="color:#fff; font-weight:700; font-size:22px; letter-spacing:.18em;">El equipo de los Chuchequeros</b>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.28em; font-size:22px; color:var(--pfc-orange);">Propuesta Tecnológica Integral</div>
+      <h1 style="font-family:var(--font-display); font-size:240px; line-height:.86; letter-spacing:-.005em; text-transform:uppercase; margin:24px 0 0;">
+        <span style="display:block;">Plataforma digital,</span>
+        <span style="display:block; color:var(--pfc-orange);">reservas en línea</span>
+        <span style="display:block;">y control QR.</span>
+      </h1>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; font-family:var(--font-condensed); font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.7); font-size:18px;">
+      <div>
+        <div>Presentado por</div>
+        <b style="color:#fff; font-size:22px; letter-spacing:.16em; font-weight:700;">JP Campos Solano</b>
+        <div style="margin-top:4px;">AWS Solutions Architect</div>
+      </div>
+      <div style="text-align:right;">
+        <div>Abril 2025</div>
+        <b style="color:#fff; font-size:18px; letter-spacing:.16em; font-weight:700;">Confidencial · Uso interno</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 2 — EL PROBLEMA
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="02 El Problema">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">El Problema · 02 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Diagnóstico actual</div>
+    <h2 class="slide-title">Hoy, el club <span class="accent">deja dinero</span><br/>y datos en la calle.</h2>
+
+    <div style="display:grid; grid-template-columns:1.05fr 1fr; gap:48px; margin-top:48px;">
+
+      <!-- Left: estado actual -->
+      <div>
+        <div class="eyebrow" style="color:var(--pfc-orange);">Estado actual</div>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:18px;">
+          <div class="card" style="display:flex; align-items:center; gap:20px; padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-size:64px; line-height:.85; color:var(--gray-300);">01</div>
+            <div>
+              <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase;">Sitio web vacío</div>
+              <div style="color:var(--gray-600); font-size:16px; margin-top:4px;">Puntarenasfc.com no comunica, no convierte, no actualiza.</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:20px; padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-size:64px; line-height:.85; color:var(--gray-300);">02</div>
+            <div>
+              <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase;">Sin reservas en línea</div>
+              <div style="color:var(--gray-600); font-size:16px; margin-top:4px;">El aficionado debe hacer fila para asegurar su lugar.</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:20px; padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-size:64px; line-height:.85; color:var(--gray-300);">03</div>
+            <div>
+              <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase;">Sin control digital</div>
+              <div style="color:var(--gray-600); font-size:16px; margin-top:4px;">Boletos físicos, sin trazabilidad ni validación.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: consequences -->
+      <div class="card ocean" style="padding:40px;">
+        <div class="card-eyebrow">Consecuencias</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:.95; text-transform:uppercase; margin-top:8px;">El precio de no actuar.</div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px;">
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-display); font-size:48px; line-height:.9; color:var(--pfc-orange);">⚠</div>
+            <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:17px; margin-top:8px;">Revendedores</div>
+            <div style="color:rgba(255,255,255,.78); font-size:14px; margin-top:6px;">Acaparan boletos para revender con sobreprecio.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-display); font-size:48px; line-height:.9; color:var(--pfc-orange);">⚠</div>
+            <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:17px; margin-top:8px;">Entradas falsificadas</div>
+            <div style="color:rgba(255,255,255,.78); font-size:14px; margin-top:6px;">Imposible distinguir un ticket real de uno fotocopiado.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-display); font-size:48px; line-height:.9; color:var(--pfc-orange);">⚠</div>
+            <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:17px; margin-top:8px;">Filas largas</div>
+            <div style="color:rgba(255,255,255,.78); font-size:14px; margin-top:6px;">Mala experiencia, ingresos lentos, aficionados frustrados.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-display); font-size:48px; line-height:.9; color:var(--pfc-orange);">⚠</div>
+            <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:17px; margin-top:8px;">Ingresos perdidos</div>
+            <div style="color:rgba(255,255,255,.78); font-size:14px; margin-top:6px;">Sin canal digital · sin métricas · sin afición identificada.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px; padding-top:20px; border-top:1px solid rgba(255,255,255,.15); font-family:var(--font-condensed); font-weight:500; font-size:18px; color:rgba(255,255,255,.7); letter-spacing:.04em;">
+          Y lo más caro: <b style="color:#fff;">no sabemos quién es nuestra afición.</b>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 3 — LA SOLUCIÓN: 3 FASES
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="03 Solución 3 Fases">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">La Solución · 03 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Una transformación en tres entregas</div>
+    <h2 class="slide-title">Tres fases. <span class="accent">Tres entregas.</span></h2>
+    <p class="lead" style="margin-top:16px;">Cada fase es independiente y aporta valor inmediato. No hay que esperar al final para ver resultados.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:64px;">
+      <div class="card" style="padding:40px; position:relative; overflow:hidden;">
+        <div style="position:absolute; right:-20px; top:-30px; font-family:var(--font-display); font-size:240px; line-height:.85; color:var(--foam-100);">01</div>
+        <div style="position:relative;">
+          <span class="pill pill-accent">Fase 1</span>
+          <div style="font-family:var(--font-display); font-size:64px; line-height:.95; text-transform:uppercase; margin-top:18px;">Sitio web<br/>oficial</div>
+          <div style="font-size:18px; line-height:1.5; color:var(--gray-700); margin-top:16px;">El club por fin tiene una casa digital al nivel de su afición. Noticias, plantilla, calendario, tienda.</div>
+          <div class="eyebrow" style="margin-top:28px;">Entrega · 6 semanas</div>
+        </div>
+      </div>
+
+      <div class="card ocean" style="padding:40px; position:relative; overflow:hidden;">
+        <div style="position:absolute; right:-20px; top:-30px; font-family:var(--font-display); font-size:240px; line-height:.85; color:rgba(255,255,255,.08);">02</div>
+        <div style="position:relative;">
+          <span class="pill pill-accent">Fase 2</span>
+          <div style="font-family:var(--font-display); font-size:64px; line-height:.95; text-transform:uppercase; margin-top:18px;">Reservas<br/>en línea</div>
+          <div style="font-size:18px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:16px;">El aficionado reserva su asiento desde el celular. Pago en taquilla, sin pagos en línea.</div>
+          <div class="eyebrow" style="margin-top:28px; color:rgba(255,255,255,.7);">Entrega · 8 semanas</div>
+        </div>
+      </div>
+
+      <div class="card orange" style="padding:40px; position:relative; overflow:hidden;">
+        <div style="position:absolute; right:-20px; top:-30px; font-family:var(--font-display); font-size:240px; line-height:.85; color:rgba(0,0,0,.12);">03</div>
+        <div style="position:relative;">
+          <span class="pill pill-dark">Fase 3</span>
+          <div style="font-family:var(--font-display); font-size:64px; line-height:.95; text-transform:uppercase; margin-top:18px;">App de<br/>control QR</div>
+          <div style="font-size:18px; line-height:1.5; color:rgba(255,255,255,.95); margin-top:16px;">Los porteros validan accesos en tiempo real. Anti-fraude, anti-reventa, sin filas.</div>
+          <div class="eyebrow" style="margin-top:28px; color:rgba(0,0,0,.6);">Entrega · 4 semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px; display:flex; gap:24px; align-items:center;">
+      <span class="pill pill-dark">Total</span>
+      <span style="font-family:var(--font-condensed); font-weight:500; font-size:24px; color:var(--gray-700);">~18 semanas. Cada fase queda en producción al cerrar.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 4 — FASE 1 · LANDING PAGE OFICIAL
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="04 Fase 1 Landing" style="background:var(--foam-50);">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Fase 1 · 04 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker ocean">Fase 01</div>
+    <h2 class="slide-title">Landing page <span class="accent">oficial.</span></h2>
+    <p class="lead" style="margin-top:16px;">Rediseño completo de <b>puntarenasfc.com</b>. Una casa digital moderna, rápida y editable por el equipo del club sin tocar código.</p>
+
+    <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:32px; margin-top:48px;">
+
+      <!-- Secciones del sitio -->
+      <div class="card" style="padding:36px;">
+        <div class="card-eyebrow">Secciones del sitio</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--foam-50); border-radius:10px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:var(--pfc-orange); line-height:.85;">◆</div>
+            <div><div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:16px;">Noticias</div><div style="font-size:14px; color:var(--gray-600);">Editor enriquecido</div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--foam-50); border-radius:10px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:var(--pfc-orange); line-height:.85;">◆</div>
+            <div><div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:16px;">Plantilla</div><div style="font-size:14px; color:var(--gray-600);">Fichas + estadísticas</div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--foam-50); border-radius:10px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:var(--pfc-orange); line-height:.85;">◆</div>
+            <div><div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:16px;">Calendario</div><div style="font-size:14px; color:var(--gray-600);">Próximos partidos</div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--foam-50); border-radius:10px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:var(--pfc-orange); line-height:.85;">◆</div>
+            <div><div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:16px;">Resultados</div><div style="font-size:14px; color:var(--gray-600);">Tabla y marcadores</div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--foam-50); border-radius:10px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:var(--pfc-orange); line-height:.85;">◆</div>
+            <div><div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:16px;">Tienda</div><div style="font-size:14px; color:var(--gray-600);">Catálogo oficial</div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--foam-50); border-radius:10px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:var(--pfc-orange); line-height:.85;">◆</div>
+            <div><div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:16px;">Escuela de fútbol</div><div style="font-size:14px; color:var(--gray-600);">Categorías + inscripción</div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--gray-200);">
+          <div class="card-eyebrow">CMS</div>
+          <div style="font-size:18px; color:var(--gray-700); line-height:1.5; margin-top:8px;">El personal del club edita noticias, sube fotos y publica resultados <b>sin tocar código</b>. Vista previa en tiempo real.</div>
+        </div>
+      </div>
+
+      <!-- Stack -->
+      <div class="card dark" style="padding:36px;">
+        <div class="card-eyebrow">Stack tecnológico</div>
+        <div style="font-family:var(--font-display); font-size:48px; line-height:.95; text-transform:uppercase; margin-top:8px; color:#fff;">Moderno y rápido.</div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px;">
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--pfc-orange); letter-spacing:.05em;">framework</div>
+            <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px; color:#fff;">React + Next.js</div>
+            <div style="font-size:13px; color:rgba(255,255,255,.65); margin-top:6px;">SSR, SEO óptimo, Core Web Vitals &gt; 90.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--pfc-orange); letter-spacing:.05em;">hosting</div>
+            <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px; color:#fff;">AWS S3 +<br/>CloudFront</div>
+            <div style="font-size:13px; color:rgba(255,255,255,.65); margin-top:6px;">CDN global, costo mínimo, escala automática.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--pfc-orange); letter-spacing:.05em;">cms</div>
+            <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px; color:#fff;">Headless</div>
+            <div style="font-size:13px; color:rgba(255,255,255,.65); margin-top:6px;">Editor amigable para el equipo del club.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06); border-radius:10px; padding:20px;">
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--pfc-orange); letter-spacing:.05em;">i18n + analítica</div>
+            <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px; color:#fff;">ES / EN +<br/>GA4</div>
+            <div style="font-size:13px; color:rgba(255,255,255,.65); margin-top:6px;">Bilingüe y métricas reales desde día uno.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 5 — FASE 2 · SISTEMA DE RESERVAS
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="05 Fase 2 Reservas">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Fase 2 · 05 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Fase 02</div>
+    <h2 class="slide-title">Reserva primero. <span class="accent">Pague en taquilla.</span></h2>
+    <p class="lead" style="margin-top:16px;">El aficionado asegura su asiento desde el celular. <b>Sin pagos en línea</b>, sin pasarela, sin comisiones. El pago en efectivo se mantiene; lo que cambia es la fila.</p>
+
+    <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:32px; margin-top:48px;">
+
+      <!-- Cómo opera -->
+      <div class="card foam" style="padding:36px;">
+        <div class="card-eyebrow">Cómo opera</div>
+        <div style="font-family:var(--font-display); font-size:48px; line-height:.95; text-transform:uppercase; margin-top:8px;">Simple para el aficionado.</div>
+
+        <ul class="bullets" style="margin-top:28px;">
+          <li><b>Reserva digital sin pago</b> — guarda el asiento, no cobra todavía.</li>
+          <li><b>Pago en taquilla</b> el día del partido, en efectivo, como siempre.</li>
+          <li><b>Liberación automática</b> si el aficionado no llega a recoger su entrada.</li>
+          <li><b>QR por email</b> con la confirmación de la reserva.</li>
+        </ul>
+      </div>
+
+      <!-- Liberación -->
+      <div class="card orange" style="padding:36px; position:relative; overflow:hidden;">
+        <div class="stripe-dark" style="background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.06) 0 2px, transparent 2px 22px);"></div>
+        <div style="position:relative;">
+          <div class="card-eyebrow">Regla de oro · liberación automática</div>
+          <div style="display:flex; align-items:flex-end; gap:24px; margin-top:8px;">
+            <div style="font-family:var(--font-display); font-size:240px; line-height:.82;" class="num">45</div>
+            <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.16em; font-size:24px; padding-bottom:32px;">minutos<br/>antes del<br/>partido</div>
+          </div>
+          <div style="font-size:18px; line-height:1.5; color:rgba(255,255,255,.95); margin-top:8px;">Si la reserva no fue recogida en taquilla, el asiento se libera automáticamente y queda disponible para venta en sitio. <b>El aforo nunca queda artificialmente "lleno".</b></div>
+          <div style="margin-top:18px;">
+            <span class="pill pill-dark">Configurable</span>
+            <span style="font-family:var(--font-condensed); font-weight:500; font-size:16px; color:rgba(255,255,255,.85); margin-left:12px; letter-spacing:.04em;">El club ajusta el plazo: 30, 45, 60 minutos.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Beneficios para club -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:32px;">
+      <div class="card" style="padding:22px;"><div class="card-eyebrow">Beneficio</div><div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">Cero comisiones</div><div style="font-size:14px; color:var(--gray-600); margin-top:6px;">No hay pasarela de pago.</div></div>
+      <div class="card" style="padding:22px;"><div class="card-eyebrow">Beneficio</div><div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">Datos reales</div><div style="font-size:14px; color:var(--gray-600); margin-top:6px;">Cédula, email, teléfono.</div></div>
+      <div class="card" style="padding:22px;"><div class="card-eyebrow">Beneficio</div><div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">Aforo medido</div><div style="font-size:14px; color:var(--gray-600); margin-top:6px;">Por zona, en vivo.</div></div>
+      <div class="card" style="padding:22px;"><div class="card-eyebrow">Beneficio</div><div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">Filas más cortas</div><div style="font-size:14px; color:var(--gray-600); margin-top:6px;">Reserva = ingreso rápido.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 6 — CÓMO FUNCIONA LA RESERVA (5 pasos)
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="06 Flujo Reserva" style="background:var(--gray-50);">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Flujo de reserva · 06 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Cómo funciona</div>
+    <h2 class="slide-title">Cinco pasos. <span class="accent">Sin complicaciones.</span></h2>
+
+    <!-- Steps -->
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:18px; margin-top:64px;">
+
+      <div class="card" style="padding:28px; position:relative;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">01</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:10px;">Elige el partido</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--gray-600); margin-top:10px;">Lista de próximos partidos en el Lito Pérez.</div>
+        <!-- mini ui -->
+        <div style="margin-top:18px; padding:14px; border:1px solid var(--gray-200); border-radius:8px; background:var(--foam-50);">
+          <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:var(--ocean-500);">Sáb 02 · May · 19:00</div>
+          <div style="font-family:var(--font-display); font-size:22px; line-height:1; text-transform:uppercase; margin-top:4px;">PFC vs Saprissa</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:28px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">02</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:10px;">Mapa del estadio</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--gray-600); margin-top:10px;">Selecciona la localidad: Sol, Sombra, Palco.</div>
+        <!-- mini stadium map -->
+        <div style="margin-top:18px; height:78px; position:relative; border-radius:8px; overflow:hidden; background:#0E2A3F;">
+          <div style="position:absolute; inset:8px; border:2px solid #fff; border-radius:50%/40%; opacity:.2;"></div>
+          <div style="position:absolute; left:0; right:0; top:8px; height:18px; background:var(--pfc-orange); opacity:.85;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:8px; height:18px; background:var(--ocean-500); opacity:.85;"></div>
+          <div style="position:absolute; left:8px; top:30px; bottom:30px; width:14px; background:var(--gray-400); opacity:.7;"></div>
+          <div style="position:absolute; right:8px; top:30px; bottom:30px; width:14px; background:var(--gray-400); opacity:.7;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:28px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">03</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:10px;">Escoge asiento</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--gray-600); margin-top:10px;">Asiento por asiento, dentro de la zona elegida.</div>
+        <div style="margin-top:18px; display:grid; grid-template-columns:repeat(8,1fr); gap:3px;">
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-200); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--pfc-orange); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-200); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-200); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-200); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-200); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-200); border-radius:2px;"></span>
+          <span style="aspect-ratio:1; background:var(--gray-300); border-radius:2px;"></span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:28px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">04</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:10px;">Datos · cédula</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--gray-600); margin-top:10px;">Una cédula, una reserva. Anti-acaparamiento.</div>
+        <div style="margin-top:18px; padding:12px; border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:10px; color:var(--gray-500);">Cédula</div>
+          <div style="font-family:var(--font-mono); font-size:18px; color:var(--pfc-ink); margin-top:4px;">1‑2345‑6789</div>
+        </div>
+        <div style="margin-top:6px; padding:12px; border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:10px; color:var(--gray-500);">Email</div>
+          <div style="font-family:var(--font-mono); font-size:13px; color:var(--pfc-ink); margin-top:4px;">aficionado@correo.cr</div>
+        </div>
+      </div>
+
+      <div class="card orange" style="padding:28px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:rgba(0,0,0,.25);">05</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:10px;">QR por email</div>
+        <div style="font-size:15px; line-height:1.5; color:rgba(255,255,255,.95); margin-top:10px;">Confirmación al instante. Pago en taquilla.</div>
+        <div style="margin-top:18px; background:#fff; padding:12px; border-radius:8px;">
+          <div class="qr" style="height:96px; width:96px; margin:0 auto;"></div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--gray-700); text-align:center; margin-top:6px;">PFC-2026-0502-A14</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px; text-align:center; font-family:var(--font-condensed); font-weight:500; font-size:22px; color:var(--gray-600); letter-spacing:.04em;">
+      Sin pasarelas. Sin tarjetas. Sin barreras. <b style="color:var(--pfc-ink);">Solo el aficionado y su asiento.</b>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 7 — FASE 3 · CONTROL QR
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="07 Fase 3 Control QR" style="background:#0D1117; color:#fff;" class="on-dark">
+  <div class="stripe-overlay"></div>
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Fase 3 · 07 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Fase 03</div>
+    <h2 class="slide-title" style="color:#fff;">Control de acceso <span class="accent">en tiempo real.</span></h2>
+    <p class="lead" style="margin-top:16px; color:rgba(255,255,255,.78); max-width:1200px;">Una <b style="color:#fff;">PWA</b> que funciona en cualquier teléfono — sin descargar app desde tienda. El portero abre el navegador, escanea, y entra el aficionado.</p>
+
+    <div style="display:grid; grid-template-columns:1.05fr 1fr 1fr; gap:24px; margin-top:48px;">
+
+      <!-- PWA scanner mockup -->
+      <div style="background:#000; border:1.5px solid #22272E; border-radius:24px; padding:18px; aspect-ratio:9/16; max-height:560px; margin:0 auto; width:100%; max-width:300px; display:flex; flex-direction:column;">
+        <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,.5); padding:0 6px 8px;">
+          <span>9:41</span><span>● ● ●</span>
+        </div>
+        <div style="flex:1; background:#0E1419; border-radius:16px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:rgba(255,255,255,.7);">Puerta Sol Norte</span>
+            <span class="pill pill-green" style="font-size:10px; padding:4px 10px;">EN LÍNEA</span>
+          </div>
+          <!-- scanner viewfinder -->
+          <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:62%; aspect-ratio:1; border:2px solid var(--pfc-orange); border-radius:12px;">
+            <span style="position:absolute; left:-2px; top:-2px; width:18px; height:18px; border-top:4px solid var(--pfc-orange); border-left:4px solid var(--pfc-orange); border-radius:8px 0 0 0;"></span>
+            <span style="position:absolute; right:-2px; top:-2px; width:18px; height:18px; border-top:4px solid var(--pfc-orange); border-right:4px solid var(--pfc-orange); border-radius:0 8px 0 0;"></span>
+            <span style="position:absolute; left:-2px; bottom:-2px; width:18px; height:18px; border-bottom:4px solid var(--pfc-orange); border-left:4px solid var(--pfc-orange); border-radius:0 0 0 8px;"></span>
+            <span style="position:absolute; right:-2px; bottom:-2px; width:18px; height:18px; border-bottom:4px solid var(--pfc-orange); border-right:4px solid var(--pfc-orange); border-radius:0 0 8px 0;"></span>
+          </div>
+          <!-- bottom result -->
+          <div style="position:absolute; left:12px; right:12px; bottom:12px; padding:14px; background:rgba(31,138,76,.18); border:1px solid var(--green); border-radius:12px;">
+            <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:var(--green);">✓ Válido</div>
+            <div style="font-family:var(--font-display); font-size:22px; line-height:.95; text-transform:uppercase; margin-top:4px; color:#fff;">Sol Norte · Fila 12</div>
+            <div style="font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,.55); margin-top:2px;">PFC-2026-0502-A14</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estados de validación -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card-eyebrow" style="color:rgba(255,255,255,.65);">Estados de validación</div>
+
+        <div style="background:rgba(31,138,76,.14); border:1.5px solid var(--green); border-radius:14px; padding:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:var(--green);">✓ VÁLIDO</span>
+            <span style="font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,.45);">200 ms</span>
+          </div>
+          <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:8px; color:#fff;">Acceso permitido</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:4px;">QR auténtico, no usado, en ventana de tiempo.</div>
+        </div>
+
+        <div style="background:rgba(181,57,44,.14); border:1.5px solid var(--red); border-radius:14px; padding:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:#FF7B6B;">✕ YA USADO</span>
+            <span style="font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,.45);">Detectado</span>
+          </div>
+          <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:8px; color:#fff;">QR duplicado</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:4px;">El boleto ya fue escaneado · 19:14:22.</div>
+        </div>
+
+        <div style="background:rgba(181,57,44,.14); border:1.5px solid var(--red); border-radius:14px; padding:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:#FF7B6B;">✕ INVÁLIDO</span>
+            <span style="font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,.45);">Fraude</span>
+          </div>
+          <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:8px; color:#fff;">No autorizado</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:4px;">Firma incorrecta o partido equivocado.</div>
+        </div>
+      </div>
+
+      <!-- Características -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card-eyebrow" style="color:rgba(255,255,255,.65);">Características</div>
+
+        <div class="card dark" style="padding:22px;">
+          <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; color:var(--pfc-orange);">PWA</div>
+          <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:13px; margin-top:6px;">Sin tienda de apps</div>
+          <div style="font-size:14px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Cualquier celular Android o iPhone abre la URL y escanea.</div>
+        </div>
+
+        <div class="card dark" style="padding:22px;">
+          <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; color:var(--pfc-orange);">Offline</div>
+          <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:13px; margin-top:6px;">Funciona sin señal</div>
+          <div style="font-size:14px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Sincroniza cuando regresa la conexión. Sin filas paradas.</div>
+        </div>
+
+        <div class="card dark" style="padding:22px;">
+          <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; color:var(--pfc-orange);">Multi-puerta</div>
+          <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:13px; margin-top:6px;">Aforo en vivo</div>
+          <div style="font-size:14px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Tantos porteros como quieras. Dashboard de ingresos en tiempo real.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 8 — ANTI-FRAUDE
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="08 Antifraude">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Anti-fraude · 08 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Anti-fraude · Anti-reventa</div>
+    <h2 class="slide-title">Un QR. <span class="accent">Un ingreso.</span> Punto.</h2>
+
+    <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:48px; margin-top:48px; align-items:start;">
+
+      <!-- TOTP visualization -->
+      <div class="card dark" style="padding:40px;">
+        <div class="card-eyebrow">QR dinámico · TOTP</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:.95; text-transform:uppercase; color:#fff; margin-top:8px;">Cambia cada<br/><span style="color:var(--pfc-orange);">30 segundos.</span></div>
+        <div style="font-size:18px; color:rgba(255,255,255,.78); margin-top:16px; line-height:1.5;">Como un token bancario: el QR se regenera con un secreto compartido. Una fotocopia o screenshot <b style="color:#fff;">expira al instante</b>.</div>
+
+        <!-- 3 qrs -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:32px;">
+          <div style="background:#fff; padding:14px; border-radius:10px;">
+            <div class="qr" style="width:100%;"></div>
+            <div style="font-family:var(--font-mono); font-size:11px; text-align:center; margin-top:8px; color:var(--gray-600);">19:14:30</div>
+          </div>
+          <div style="background:#fff; padding:14px; border-radius:10px; outline:3px solid var(--pfc-orange); outline-offset:-2px;">
+            <div class="qr" style="width:100%;"></div>
+            <div style="font-family:var(--font-mono); font-size:11px; text-align:center; margin-top:8px; color:var(--pfc-orange-deep); font-weight:600;">19:15:00 ✓</div>
+          </div>
+          <div style="background:#fff; padding:14px; border-radius:10px;">
+            <div class="qr" style="width:100%;"></div>
+            <div style="font-family:var(--font-mono); font-size:11px; text-align:center; margin-top:8px; color:var(--gray-600);">19:15:30</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px; font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:11px; text-align:center; color:rgba(255,255,255,.5);">
+          <span>Anterior</span><span style="color:var(--pfc-orange);">Actual</span><span>Siguiente</span>
+        </div>
+      </div>
+
+      <!-- Reglas -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card" style="padding:28px; display:flex; gap:24px; align-items:center;">
+          <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange); flex-shrink:0;">∞</div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase;">Imposible fotocopiar</div>
+            <div style="font-size:18px; color:var(--gray-600); margin-top:8px; line-height:1.5;">El código se regenera. Una imagen guardada vale 30 segundos y nada más.</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px; display:flex; gap:24px; align-items:center;">
+          <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange); flex-shrink:0;">①</div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase;">Límite por cédula</div>
+            <div style="font-size:18px; color:var(--gray-600); margin-top:8px; line-height:1.5;">Una cédula = N reservas configurables. Acaparadores fuera del sistema.</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px; display:flex; gap:24px; align-items:center;">
+          <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange); flex-shrink:0;">⇄</div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase;">Transferencia oficial</div>
+            <div style="font-size:18px; color:var(--gray-600); margin-top:8px; line-height:1.5;">Si el aficionado no puede ir, transfiere su QR a otra cédula desde el sitio. Trazable.</div>
+          </div>
+        </div>
+
+        <div class="card orange" style="padding:28px; display:flex; gap:24px; align-items:center;">
+          <div style="font-family:var(--font-display); font-size:96px; line-height:.85; flex-shrink:0;">✓</div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase;">Un QR · un ingreso</div>
+            <div style="font-size:18px; color:rgba(255,255,255,.92); margin-top:8px; line-height:1.5;">Una vez escaneado, queda quemado para esa entrada. Punto.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 9 — ARQUITECTURA AWS SERVERLESS
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="09 Arquitectura AWS" style="background:var(--ocean-900); color:#fff;" class="on-dark">
+  <div class="stripe-overlay"></div>
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Arquitectura · 09 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Stack</div>
+    <h2 class="slide-title" style="color:#fff;">AWS Serverless. <span class="accent">Cero servidores.</span></h2>
+    <p class="lead" style="margin-top:16px; color:rgba(255,255,255,.78); max-width:1300px;">Escala sola el día del partido. Casi gratis los días sin juego. Sin equipos físicos que mantener.</p>
+
+    <!-- Service grid -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:48px;">
+
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">cómputo</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">Lambda</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Funciones bajo demanda. Pago por ejecución.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">api</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">API Gateway</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Endpoint REST seguro y rate-limited.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">datos</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">DynamoDB</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Base de datos NoSQL con respuesta &lt;10ms.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">cdn</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">S3 + CloudFront</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Sitio estático global, ultra-rápido.</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">auth</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">Cognito</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Login para admin y porteros, con MFA.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">email</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">SES</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Confirmaciones de reserva con QR adjunto.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">mensajería</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">SNS + SQS</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Notificaciones y colas de procesamiento.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.12); border-radius:12px; padding:20px;">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--pfc-orange); letter-spacing:.05em;">seguridad</div>
+        <div style="font-family:var(--font-display); font-size:32px; line-height:.95; text-transform:uppercase; margin-top:6px;">WAF</div>
+        <div style="font-size:13px; color:rgba(255,255,255,.7); margin-top:6px; line-height:1.45;">Firewall ante bots y ataques DDoS.</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:48px; padding-top:32px; border-top:1px solid rgba(255,255,255,.12);">
+      <div>
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);" class="num">99.9%</div>
+        <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.18em; font-size:14px; color:rgba(255,255,255,.7); margin-top:8px;">SLA AWS</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:#fff;" class="num">∞</div>
+        <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.18em; font-size:14px; color:rgba(255,255,255,.7); margin-top:8px;">Escalado automático</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:#fff;" class="num">~$80</div>
+        <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.18em; font-size:14px; color:rgba(255,255,255,.7); margin-top:8px;">Costo por mes (estimado)</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:#fff;" class="num">0</div>
+        <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.18em; font-size:14px; color:rgba(255,255,255,.7); margin-top:8px;">Servidores que mantener</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 10 — PLAN DE IMPLEMENTACIÓN
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="10 Plan Implementación">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Plan · 10 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker">Plan de implementación</div>
+    <h2 class="slide-title">De cero a producción <span class="accent">en 18 semanas.</span></h2>
+    <p class="lead" style="margin-top:16px;">Cada fase entra en producción al cierre, no al final del proyecto.</p>
+
+    <!-- Gantt-ish timeline -->
+    <div style="margin-top:64px; background:var(--gray-50); border:1.5px solid var(--gray-200); border-radius:14px; padding:28px;">
+
+      <!-- Months header -->
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:6px; align-items:center;">
+        <div></div>
+        <div style="grid-column:span 4; font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.16em; font-size:12px; color:var(--gray-500); padding-bottom:8px; border-bottom:2px solid var(--gray-200);">Mes 1</div>
+        <div style="grid-column:span 4; font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.16em; font-size:12px; color:var(--gray-500); padding-bottom:8px; border-bottom:2px solid var(--gray-200);">Mes 2</div>
+        <div style="grid-column:span 5; font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.16em; font-size:12px; color:var(--gray-500); padding-bottom:8px; border-bottom:2px solid var(--gray-200);">Mes 3</div>
+        <div style="grid-column:span 4; font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.16em; font-size:12px; color:var(--gray-500); padding-bottom:8px; border-bottom:2px solid var(--gray-200);">Mes 4</div>
+        <div style="grid-column:span 1;"></div>
+      </div>
+
+      <!-- Row 1: Fase 1 -->
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:4px; align-items:center; margin-top:18px;">
+        <div>
+          <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:13px; color:var(--ocean-500);">Fase 01</div>
+          <div style="font-family:var(--font-display); font-size:24px; line-height:1; text-transform:uppercase;">Sitio web</div>
+        </div>
+        <div style="grid-column:1/span 6;"></div>
+        <div style="grid-column:span 6; height:36px; background:var(--pfc-orange); border-radius:8px; display:flex; align-items:center; padding:0 12px;">
+          <span style="font-family:var(--font-condensed); font-weight:600; color:#fff; text-transform:uppercase; letter-spacing:.12em; font-size:13px;">Diseño · Desarrollo · CMS</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Fase 2 -->
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:4px; align-items:center; margin-top:14px;">
+        <div>
+          <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:13px; color:var(--ocean-500);">Fase 02</div>
+          <div style="font-family:var(--font-display); font-size:24px; line-height:1; text-transform:uppercase;">Reservas</div>
+        </div>
+        <div style="grid-column:1/span 6;"></div>
+        <div style="grid-column:span 8; height:36px; background:var(--ocean-700); border-radius:8px; display:flex; align-items:center; padding:0 12px;">
+          <span style="font-family:var(--font-condensed); font-weight:600; color:#fff; text-transform:uppercase; letter-spacing:.12em; font-size:13px;">Backend AWS · Mapa estadio · Email QR</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Fase 3 -->
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:4px; align-items:center; margin-top:14px;">
+        <div>
+          <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:13px; color:var(--ocean-500);">Fase 03</div>
+          <div style="font-family:var(--font-display); font-size:24px; line-height:1; text-transform:uppercase;">Control QR</div>
+        </div>
+        <div style="grid-column:1/span 11;"></div>
+        <div style="grid-column:span 4; height:36px; background:#0A0A0A; border-radius:8px; display:flex; align-items:center; padding:0 12px;">
+          <span style="font-family:var(--font-condensed); font-weight:600; color:#fff; text-transform:uppercase; letter-spacing:.12em; font-size:13px;">PWA · TOTP · Pruebas</span>
+        </div>
+      </div>
+
+      <!-- Row 4: QA + lanzamiento -->
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:4px; align-items:center; margin-top:14px;">
+        <div>
+          <div style="font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:13px; color:var(--gray-600);">Continuo</div>
+          <div style="font-family:var(--font-display); font-size:24px; line-height:1; text-transform:uppercase;">QA · Capacitación</div>
+        </div>
+        <div style="grid-column:1/span 1;"></div>
+        <div style="grid-column:span 17; height:24px; background:repeating-linear-gradient(45deg, var(--gray-300) 0 8px, var(--gray-200) 8px 16px); border-radius:6px;"></div>
+      </div>
+
+      <!-- Milestones row -->
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:4px; align-items:center; margin-top:24px;">
+        <div style="font-family:var(--font-condensed); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:12px; color:var(--gray-500);">Hitos</div>
+        <div style="grid-column:7;"><span style="display:block; width:14px; height:14px; background:var(--pfc-orange); border-radius:999px; margin:0 auto;"></span></div>
+        <div style="grid-column:13;"><span style="display:block; width:14px; height:14px; background:var(--ocean-700); border-radius:999px; margin:0 auto;"></span></div>
+        <div style="grid-column:19;"><span style="display:block; width:14px; height:14px; background:#0A0A0A; border-radius:999px; margin:0 auto;"></span></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:200px repeat(18, 1fr); gap:4px; align-items:center; margin-top:6px;">
+        <div></div>
+        <div style="grid-column:7; font-family:var(--font-condensed); font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--gray-600); text-align:center;">M1<br/><b style="color:var(--pfc-ink);">Sitio LIVE</b></div>
+        <div style="grid-column:13; font-family:var(--font-condensed); font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--gray-600); text-align:center;">M2<br/><b style="color:var(--pfc-ink);">Reservas LIVE</b></div>
+        <div style="grid-column:19; font-family:var(--font-condensed); font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--gray-600); text-align:center;">M3<br/><b style="color:var(--pfc-ink);">Control LIVE</b></div>
+      </div>
+    </div>
+
+    <!-- Métricas plan -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:32px;">
+      <div class="card" style="padding:22px;">
+        <div class="card-eyebrow">Duración total</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:.85; color:var(--pfc-orange); margin-top:6px;">18 sem</div>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div class="card-eyebrow">Releases en producción</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:.85; color:var(--pfc-orange); margin-top:6px;">3</div>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div class="card-eyebrow">Equipo dedicado</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:.85; color:var(--pfc-orange); margin-top:6px;">5</div>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div class="card-eyebrow">Demos al club</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:.85; color:var(--pfc-orange); margin-top:6px;">9</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 11 — BENEFICIOS
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="11 Beneficios" style="background:var(--foam-50);">
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Beneficios · 11 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad">
+    <div class="kicker ocean">Beneficios para el club</div>
+    <h2 class="slide-title">Lo que <span class="accent">gana el PFC.</span></h2>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:64px;">
+
+      <div class="card" style="padding:32px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">$</div>
+        <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:12px;">Ingresos directos</div>
+        <div style="font-size:17px; line-height:1.5; color:var(--gray-700); margin-top:10px;">100% del dinero llega al club. Sin intermediarios, sin reventa.</div>
+      </div>
+
+      <div class="card" style="padding:32px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">✕</div>
+        <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:12px;">Adiós a las falsas</div>
+        <div style="font-size:17px; line-height:1.5; color:var(--gray-700); margin-top:10px;">QR dinámico + validación digital eliminan la falsificación.</div>
+      </div>
+
+      <div class="card" style="padding:32px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">⚭</div>
+        <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:12px;">Datos del aficionado</div>
+        <div style="font-size:17px; line-height:1.5; color:var(--gray-700); margin-top:10px;">Nombre, cédula, email. La afición deja de ser anónima.</div>
+      </div>
+
+      <div class="card" style="padding:32px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">▤</div>
+        <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:12px;">Aforo por zona</div>
+        <div style="font-size:17px; line-height:1.5; color:var(--gray-700); margin-top:10px;">Control en tiempo real de cada gradería del Lito Pérez.</div>
+      </div>
+
+      <div class="card" style="padding:32px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:var(--pfc-orange);">★</div>
+        <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:12px;">Imagen profesional</div>
+        <div style="font-size:17px; line-height:1.5; color:var(--gray-700); margin-top:10px;">Un club moderno, listo para sponsors y prensa internacional.</div>
+      </div>
+
+      <div class="card orange" style="padding:32px;">
+        <div style="font-family:var(--font-display); font-size:96px; line-height:.85; color:rgba(0,0,0,.25);">♥</div>
+        <div style="font-family:var(--font-display); font-size:36px; line-height:.95; text-transform:uppercase; margin-top:12px;">Base para fidelización</div>
+        <div style="font-size:17px; line-height:1.5; color:rgba(255,255,255,.92); margin-top:10px;">Programa de abonos, club de socios, premios. Todo desde la misma plataforma.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+  SLIDE 12 — PRÓXIMOS PASOS
+═════════════════════════════════════════════════════════════ -->
+<section data-screen-label="12 Próximos Pasos" class="on-dark" style="background: radial-gradient(circle at 22% 30%, rgba(243,112,33,.32), transparent 55%), radial-gradient(circle at 80% 80%, rgba(31,106,156,.22), transparent 55%), linear-gradient(180deg,#06080B 0%, #0A2540 100%); color:#fff;">
+  <div class="stripe-overlay"></div>
+  <div class="tooth-band tooth-bottom"></div>
+  <div class="chrome-tl"><img src="pfc-logo.png" alt=""/><span class="org">Puntarenas FC</span></div>
+  <div class="chrome-tr">Próximos pasos · 12 / 12</div>
+  <div class="chrome-br">JP Campos Solano</div>
+
+  <div class="slide-pad" style="inset:120px 96px 140px;">
+    <div class="kicker">Próximos pasos</div>
+    <h2 class="slide-title" style="color:#fff;">Lo que pasa <span class="accent">después de hoy.</span></h2>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px;">
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.14); border-radius:14px; padding:36px;">
+        <div style="font-family:var(--font-display); font-size:160px; line-height:.85; color:var(--pfc-orange);">01</div>
+        <div style="font-family:var(--font-display); font-size:42px; line-height:.95; text-transform:uppercase; margin-top:16px; color:#fff;">Aprobar la propuesta</div>
+        <div style="font-size:17px; line-height:1.5; color:rgba(255,255,255,.78); margin-top:12px;">Visto bueno del consejo y definición del alcance inicial.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.14); border-radius:14px; padding:36px;">
+        <div style="font-family:var(--font-display); font-size:160px; line-height:.85; color:var(--pfc-orange);">02</div>
+        <div style="font-family:var(--font-display); font-size:42px; line-height:.95; text-transform:uppercase; margin-top:16px; color:#fff;">Firmar acuerdo</div>
+        <div style="font-size:17px; line-height:1.5; color:rgba(255,255,255,.78); margin-top:12px;">Contrato de desarrollo con hitos, entregables y pagos por fase.</div>
+      </div>
+      <div style="background:var(--pfc-orange); border-radius:14px; padding:36px;">
+        <div style="font-family:var(--font-display); font-size:160px; line-height:.85; color:rgba(0,0,0,.25);">03</div>
+        <div style="font-family:var(--font-display); font-size:42px; line-height:.95; text-transform:uppercase; margin-top:16px; color:#000;">Arrancar Fase 1</div>
+        <div style="font-size:17px; line-height:1.5; color:rgba(0,0,0,.78); margin-top:12px;">Kickoff la próxima semana. Sitio en producción en 6 semanas.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px; padding:36px 48px; background:rgba(255,255,255,.05); border-left:6px solid var(--pfc-orange); border-radius:6px;">
+      <div style="font-family:var(--font-display); font-size:64px; line-height:.95; text-transform:uppercase; color:#fff;">Puntarenas FC merece una plataforma<br/>digital <span style="color:var(--pfc-orange);">a la altura de su afición.</span></div>
+      <div style="margin-top:24px; font-family:var(--font-condensed); font-weight:700; text-transform:uppercase; letter-spacing:.2em; font-size:32px; color:var(--pfc-orange);">¡Vamos Chuchequeros!</div>
+    </div>
+  </div>
+
+  <!-- Footer contacto -->
+  <div style="position:absolute; bottom:48px; left:96px; right:96px; display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); font-family:var(--font-condensed); font-weight:500; text-transform:uppercase; letter-spacing:.18em; font-size:14px; color:rgba(255,255,255,.6);">
+    <span><b style="color:#fff;">JP Campos Solano</b> · AWS Solutions Architect</span>
+    <span>Abril 2025 · Propuesta v1.0</span>
+  </div>
+</section>
+
+</deck-stage>
+
+</body>
+</html>
